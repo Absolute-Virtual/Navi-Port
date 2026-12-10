@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Core Values | Naviport</title>
+    <title>Core Values | JCA Naviport</title>
     <link rel="icon" href="JCA.png">
 
     <style>
@@ -12,7 +12,6 @@
                 opacity: 0; 
                 transform: translateY(10px); 
             }
-
             to { 
                 opacity: 1; 
                 transform: translateY(0); 
@@ -39,6 +38,9 @@
         body {
             background-color: #020E4C;
             overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
         }
 
         header {
@@ -116,24 +118,6 @@
             transform: translateY(-2px);
         }
 
-        .mainbuttons {
-            color: #Ffffff;
-            background-color: #FFB11A;
-            padding: 10px 18px;
-            border-radius: 10px;
-            font-size: 16px;
-            text-decoration: none;
-            transition: all 0.2s ease;
-        }
-
-        .mainbuttons:hover {
-            background-color: #FFB11A;
-            border: solid 2px #ffffff;
-            color: white;
-            box-shadow: 4px 4px 0px #FFB11A, -4px 4px 0px #FFB11A, 4px -4px 0px #FFB11A, -4px -4px 0px #FFB11A;
-            transform: translateY(-2px);
-        }
-
         .hamburger {
             display: flex;
             flex-direction: column;
@@ -152,17 +136,9 @@
             transition: transform 0.4s ease, opacity 0.4s ease;
         }
 
-        .hamburger.toggle .line1 { 
-            transform: rotate(-45deg) translate(-5px, 6px); 
-        }
-
-        .hamburger.toggle .line2 { 
-            opacity: 0; 
-        }
-
-        .hamburger.toggle .line3 { 
-            transform: rotate(45deg) translate(-6px, -7px); 
-        }
+        .hamburger.toggle .line1 { transform: rotate(-45deg) translate(-5px, 6px); }
+        .hamburger.toggle .line2 { opacity: 0; }
+        .hamburger.toggle .line3 { transform: rotate(45deg) translate(-6px, -7px); }
 
         .nav-links {
             position: fixed;
@@ -180,9 +156,7 @@
             transition: transform 0.4s ease-in-out;
         }
 
-        .nav-links.open { 
-            transform: translateX(0); 
-        }
+        .nav-links.open { transform: translateX(0); }
 
         .nav-links .categ {
             color: #FFB11A;
@@ -193,6 +167,13 @@
             border-bottom: 1px solid rgba(255, 255, 255, 0.05);
             transition: all 0.3s ease;
             display: block;
+            cursor: pointer;
+            background: none;
+            border-left: none;
+            border-right: none;
+            border-top: none;
+            text-align: left;
+            width: 100%;
         }
 
         .nav-links .categ:hover {
@@ -214,34 +195,20 @@
         }
 
         @media screen and (max-width: 768px) {
-            .right-nav .deactivated-location { 
-                display: none; 
-            }
-
-            .mobile-auth { 
-                display: block; 
-            }
-
-            .academy-name { 
-                font-size: 12px; 
-            }
-
-            .naviport-name { 
-                font-size: 14px; 
-            }
-
-            .brand-container { 
-                gap: 10px; 
-            }
+            .right-nav .deactivated-location { display: none; }
+            .mobile-auth { display: block; }
+            .academy-name { font-size: 12px; }
+            .naviport-name { font-size: 14px; }
+            .brand-container { gap: 10px; }
         }
 
         main {
             padding-top: 120px;
+            flex: 1;
         }
 
         .core-values-section {
             padding: 40px 8% 80px 8%;
-            min-height: 100vh;
         }
 
         .core-title {
@@ -325,13 +292,28 @@
             }
         }
 
-        footer {
-            text-align: center;
-            padding: 20px;
-            background: #01082d;
-            color: #666;
-            font-size: 12px;
-        }
+        /* Unified JCA Naviport Footer & Update Log */
+        .jca-footer{background:#01082d;color:rgba(255,255,255,0.72);border-top:2px solid rgba(255,177,26,0.25);padding:24px 5%;font-family:Arial,sans-serif;font-size:13px;margin-top:auto;}
+        .jca-footer-inner{max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;}
+        .jca-footer-left strong{color:#FFB11A;}
+        .jca-footer-sub{font-size:11.5px;color:rgba(255,255,255,0.5);margin-top:4px;}
+        .jca-footer-links{display:flex;align-items:center;gap:16px;flex-wrap:wrap;}
+        .jca-footer-links a,.jca-log-btn{color:#FFB11A;text-decoration:none;font-weight:bold;font-size:12.5px;background:transparent;border:1px solid rgba(255,177,26,0.45);padding:6px 12px;border-radius:8px;cursor:pointer;transition:all 0.2s ease;}
+        .jca-footer-links a:hover,.jca-log-btn:hover{background:#FFB11A;color:#020E4C;}
+        .log-modal-backdrop{display:none;position:fixed;inset:0;background:rgba(1,8,45,0.82);z-index:9999;align-items:center;justify-content:center;padding:20px;}
+        .log-modal-backdrop.active{display:flex;}
+        .log-modal{background:#fff;color:#1a1a2e;width:100%;max-width:680px;max-height:84vh;border-radius:16px;border:2px solid #FFB11A;box-shadow:0 18px 48px rgba(0,0,0,0.45);display:flex;flex-direction:column;overflow:hidden;font-family:Arial,sans-serif;}
+        .log-modal-header{background:#020E4C;color:#fff;padding:18px 22px;display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid #FFB11A;}
+        .log-modal-header h2{font-size:18px;color:#FFB11A;}
+        .log-modal-close{background:transparent;border:1px solid #FFB11A;color:#FFB11A;font-size:16px;font-weight:bold;width:32px;height:32px;border-radius:8px;cursor:pointer;}
+        .log-modal-close:hover{background:#FFB11A;color:#020E4C;}
+        .log-modal-body{padding:20px 22px;overflow-y:auto;display:flex;flex-direction:column;gap:16px;}
+        .log-entry{background:#F4F6FB;border-left:4px solid #FFB11A;border-radius:8px;padding:14px 16px;}
+        .log-entry-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;}
+        .log-version{background:#020E4C;color:#FFB11A;font-size:12px;font-weight:bold;padding:3px 10px;border-radius:99px;}
+        .log-date{font-size:12px;color:#444466;font-weight:bold;}
+        .log-entry h3{font-size:15px;color:#020E4C;margin-bottom:6px;}
+        .log-entry ul{padding-left:18px;font-size:13px;color:#333355;line-height:1.55;}
     </style>
 </head>
 
@@ -363,6 +345,10 @@
             <a href="#" class="deactivated-location">Sign Up</a>
         </div>
         <a href="Home.html" class="categ">HOME</a>
+        <a href="Career_Profiles.html" class="categ">CAREER PROFILES</a>
+        <a href="Online_Test.html" class="categ">TRACK TEST</a>
+        <a href="Core_Values.html" class="categ">CORE VALUES</a>
+        <button type="button" class="categ" onclick="openUpdateLog()">UPDATE LOG (2026)</button>
         <a href="#" class="categ">CONTACTS</a>
         <a href="#" class="categ">ABOUT US</a>
     </nav>
@@ -384,9 +370,45 @@
     </section>
 </main>
 
-<footer>
-    &copy; 2026 JCSGO Christian Academy. All rights reserved.
+<footer class="jca-footer">
+    <div class="jca-footer-inner">
+        <div class="jca-footer-left">
+            <div>&copy; 2026 <strong>JCSGO Christian Academy — JCA Naviport</strong>. All rights reserved.</div>
+            <div class="jca-footer-sub">Aligned with DepEd Strengthened SHS Curriculum (DO 017, s. 2026) &amp; 2026 Philippine Salary Schedules (EO 64 / EO 107).</div>
+        </div>
+        <div class="jca-footer-links">
+            <a href="Home.html">Home</a>
+            <a href="Career_Profiles.html">Career Profiles</a>
+            <a href="Online_Test.html">Track Test</a>
+            <a href="Core_Values.html">Core Values</a>
+            <button type="button" class="jca-log-btn" onclick="openUpdateLog()">📋 Update Log (v2.6)</button>
+        </div>
+    </div>
 </footer>
+
+<div class="log-modal-backdrop" id="updateLogModal" onclick="if(event.target===this) closeUpdateLog()">
+    <div class="log-modal" role="dialog" aria-modal="true" aria-labelledby="updateLogTitle">
+        <div class="log-modal-header">
+            <h2 id="updateLogTitle">📋 JCA Naviport — Platform Update Log</h2>
+            <button type="button" class="log-modal-close" onclick="closeUpdateLog()" aria-label="Close Update Log">✕</button>
+        </div>
+        <div class="log-modal-body">
+            <div class="log-entry">
+                <div class="log-entry-top">
+                    <span class="log-version">v2.6.0 — CURRENT</span>
+                    <span class="log-date">December 2026</span>
+                </div>
+                <h3>2026 DepEd Strengthened SHS Curriculum &amp; 3rd Tranche Salary Sync</h3>
+                <ul>
+                    <li><strong>Curriculum Alignment (DepEd DO 017, s. 2026):</strong> Updated Track Identification Test &amp; Career Profiles to reflect the 2-track framework (<em>Academic Track</em> &amp; <em>Technical-Professional Track</em>), 5 streamlined core subjects, Cross-Track / Doorway options, and extended 320–640 hour Work Immersion.</li>
+                    <li><strong>SSL VI Third Tranche (EO 64 / DBM NBC 601):</strong> Updated government pay benchmarks effective Jan 1, 2026 (Teacher I SG 11: ₱31,705/mo + ₱10,000 chalk allowance; Engineer I / Accountant I SG 12: ₱33,947/mo; Nurse I SG 15: ₱42,178/mo; Medical Officer III SG 21: ₱73,303/mo).</li>
+                    <li><strong>Uniformed Personnel (EO 107 / DBM NBC 600):</strong> Updated PNP Patrolman/Patrolwoman base pay to ₱31,151/mo plus ₱350/day subsistence allowance (~₱10,500/mo).</li>
+                    <li><strong>UI &amp; Navigation Unification:</strong> Standardized fixed header, slide-out navigation drawer, and unified footer with live Update Log across all JCA Naviport pages.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
 
 <script>
 const burger = document.getElementById('burger');
@@ -403,6 +425,14 @@ document.querySelectorAll('.categ').forEach(link => {
         burger.classList.remove('toggle');
     });
 });
+
+function openUpdateLog() {
+    document.getElementById('updateLogModal').classList.add('active');
+}
+
+function closeUpdateLog() {
+    document.getElementById('updateLogModal').classList.remove('active');
+}
 
 document.addEventListener("DOMContentLoaded", function () {
     const explanations = {
