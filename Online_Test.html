@@ -4,21 +4,16 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
 <title>Track Identification Test | JCA Naviport</title>
+<link rel="icon" href="JCA.png">
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Open+Sans:wght@400;500;600&display=swap');
   :root{--navy:#020E4C;--gold:#FFB11A;--gold-light:#FFD06A;--white:#ffffff;--light-bg:#F4F6FB;--card-bg:#ffffff;--text-dark:#1a1a2e;--text-mid:#444466;--border:#e0e4f0;--shadow:0 4px 24px rgba(2,14,76,0.10);--shadow-hover:0 8px 36px rgba(2,14,76,0.18);}
   *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
-  body{font-family:'Open Sans',sans-serif;background:var(--light-bg);color:var(--text-dark);min-height:100vh;overflow-x:hidden;}
+  body{font-family:'Open Sans',sans-serif;background:var(--light-bg);color:var(--text-dark);min-height:100vh;overflow-x:hidden;display:flex;flex-direction:column;}
 
   @keyframes reveal {
-      from {
-          opacity: 0;
-          transform: translateY(10px);
-      }
-      to {
-          opacity: 1;
-          transform: translateY(0);
-      }
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
   }
 
   .animate-fade {
@@ -112,25 +107,6 @@
       transform: translateY(-2px);
   }
 
-  .mainbuttons {
-      color: #Ffffff;
-      background-color: #FFB11A;
-      padding: 10px 18px;
-      border-radius: 10px;
-      font-size: 16px;
-      text-decoration: none;
-      transition: all 0.2s ease;
-      font-family: Arial, sans-serif;
-  }
-
-  .mainbuttons:hover {
-      background-color: #FFB11A;
-      border: solid 2px #ffffff;
-      color: white;
-      box-shadow: 4px 4px 0px #FFB11A, -4px 4px 0px #FFB11A, 4px -4px 0px #FFB11A, -4px -4px 0px #FFB11A;
-      transform: translateY(-2px);
-  }
-
   .hamburger {
       display: flex;
       flex-direction: column;
@@ -149,17 +125,9 @@
       transition: transform 0.4s ease, opacity 0.4s ease;
   }
 
-  .hamburger.toggle .line1 {
-      transform: rotate(-45deg) translate(-5px, 6px);
-  }
-
-  .hamburger.toggle .line2 {
-      opacity: 0;
-  }
-
-  .hamburger.toggle .line3 {
-      transform: rotate(45deg) translate(-6px, -7px);
-  }
+  .hamburger.toggle .line1 { transform: rotate(-45deg) translate(-5px, 6px); }
+  .hamburger.toggle .line2 { opacity: 0; }
+  .hamburger.toggle .line3 { transform: rotate(45deg) translate(-6px, -7px); }
 
   .nav-links {
       position: fixed;
@@ -178,9 +146,7 @@
       font-family: Arial, sans-serif;
   }
 
-  .nav-links.open {
-      transform: translateX(0);
-  }
+  .nav-links.open { transform: translateX(0); }
 
   .nav-links .categ {
       color: #FFB11A;
@@ -192,6 +158,13 @@
       transition: all 0.3s ease;
       display: block;
       font-family: Arial, sans-serif;
+      cursor: pointer;
+      background: none;
+      border-left: none;
+      border-right: none;
+      border-top: none;
+      text-align: left;
+      width: 100%;
   }
 
   .nav-links .categ:hover {
@@ -213,34 +186,20 @@
   }
 
   @media screen and (max-width: 768px) {
-      .right-nav .deactivated-location {
-          display: none;
-      }
-
-      .mobile-auth {
-          display: block;
-      }
-
-      .academy-name {
-          font-size: 12px;
-      }
-
-      .naviport-name {
-          font-size: 14px;
-      }
-
-      .brand-container {
-          gap: 10px;
-      }
+      .right-nav .deactivated-location { display: none; }
+      .mobile-auth { display: block; }
+      .academy-name { font-size: 12px; }
+      .naviport-name { font-size: 14px; }
+      .brand-container { gap: 10px; }
   }
 
-  main{max-width:800px;margin:0 auto;padding:115px 1.5rem 3rem;}
+  main{max-width:800px;width:100%;margin:0 auto;padding:115px 1.5rem 3rem;flex:1;}
   @keyframes fadeInUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
   .hero{text-align:center;margin-bottom:2.2rem;}
   .hero-badge{display:inline-block;background:var(--navy);color:var(--gold);font-family:'Poppins',sans-serif;font-weight:700;font-size:.72rem;letter-spacing:.1em;padding:5px 16px;border-radius:99px;margin-bottom:1rem;}
   .hero h1{font-family:'Poppins',sans-serif;font-weight:800;font-size:clamp(1.5rem,4vw,2.2rem);color:var(--navy);margin-bottom:.5rem;line-height:1.2;}
   .hero h1 span{color:var(--gold);}
-  .hero p{color:var(--text-mid);font-size:.92rem;line-height:1.65;max-width:540px;margin:0 auto;}
+  .hero p{color:var(--text-mid);font-size:.92rem;line-height:1.65;max-width:580px;margin:0 auto;}
   .qr-card{background:var(--card-bg);border:1.5px solid var(--border);border-radius:16px;padding:1.4rem 1.5rem;display:flex;align-items:center;gap:1.5rem;margin-bottom:2rem;box-shadow:var(--shadow);animation:fadeInUp .5s ease .08s both;}
   .qr-box{flex-shrink:0;width:116px;height:116px;border:3px solid var(--navy);border-radius:12px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#fff;}
   .qr-info h3{font-family:'Poppins',sans-serif;font-weight:700;font-size:.95rem;color:var(--navy);margin-bottom:.3rem;}
@@ -273,7 +232,8 @@
   .res-emoji{font-size:3.2rem;margin-bottom:.9rem;}
   .res-track-label{display:inline-block;background:var(--navy);color:var(--gold);font-family:'Poppins',sans-serif;font-weight:700;font-size:.72rem;letter-spacing:.08em;padding:4px 16px;border-radius:99px;margin-bottom:.7rem;}
   .res-title{font-family:'Poppins',sans-serif;font-weight:800;font-size:clamp(1.2rem,3.5vw,1.75rem);color:var(--navy);margin-bottom:.7rem;}
-  .res-desc{font-size:.88rem;color:var(--text-mid);line-height:1.7;max-width:500px;margin:0 auto 1.4rem;}
+  .res-desc{font-size:.88rem;color:var(--text-mid);line-height:1.7;max-width:540px;margin:0 auto 1.1rem;}
+  .sshs-note{background:rgba(255,177,26,.12);border:1px solid var(--gold);color:var(--navy);font-size:.8rem;padding:10px 14px;border-radius:10px;max-width:540px;margin:0 auto 1.4rem;line-height:1.5;}
   .strands-list{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:1.6rem;}
   .strand-pill{background:rgba(2,14,76,.07);color:var(--navy);font-family:'Poppins',sans-serif;font-size:.75rem;font-weight:700;padding:4px 13px;border-radius:99px;border:1.5px solid var(--border);}
   .score-section-title{font-family:'Poppins',sans-serif;font-weight:700;font-size:.78rem;color:var(--text-mid);margin-bottom:.75rem;}
@@ -288,7 +248,30 @@
   .btn-retake:hover{background:var(--navy);color:var(--gold);}
   .btn-appt{background:var(--gold);color:var(--navy);border:none;font-family:'Poppins',sans-serif;font-weight:700;font-size:.85rem;padding:10px 22px;border-radius:99px;cursor:pointer;transition:all .2s;text-decoration:none;display:inline-block;}
   .btn-appt:hover{background:var(--gold-light);transform:translateY(-1px);}
-  footer{text-align:center;padding:1.5rem;font-size:.78rem;color:var(--text-mid);border-top:1px solid var(--border);margin-top:2rem;}
+
+  /* Unified JCA Naviport Footer & Update Log */
+  .jca-footer{background:#01082d;color:rgba(255,255,255,0.72);border-top:2px solid rgba(255,177,26,0.25);padding:24px 5%;font-family:Arial,sans-serif;font-size:13px;margin-top:auto;}
+  .jca-footer-inner{max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;}
+  .jca-footer-left strong{color:#FFB11A;}
+  .jca-footer-sub{font-size:11.5px;color:rgba(255,255,255,0.5);margin-top:4px;}
+  .jca-footer-links{display:flex;align-items:center;gap:16px;flex-wrap:wrap;}
+  .jca-footer-links a,.jca-log-btn{color:#FFB11A;text-decoration:none;font-weight:bold;font-size:12.5px;background:transparent;border:1px solid rgba(255,177,26,0.45);padding:6px 12px;border-radius:8px;cursor:pointer;transition:all 0.2s ease;}
+  .jca-footer-links a:hover,.jca-log-btn:hover{background:#FFB11A;color:#020E4C;}
+  .log-modal-backdrop{display:none;position:fixed;inset:0;background:rgba(1,8,45,0.82);z-index:9999;align-items:center;justify-content:center;padding:20px;}
+  .log-modal-backdrop.active{display:flex;}
+  .log-modal{background:#fff;color:#1a1a2e;width:100%;max-width:680px;max-height:84vh;border-radius:16px;border:2px solid #FFB11A;box-shadow:0 18px 48px rgba(0,0,0,0.45);display:flex;flex-direction:column;overflow:hidden;font-family:Arial,sans-serif;}
+  .log-modal-header{background:#020E4C;color:#fff;padding:18px 22px;display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid #FFB11A;}
+  .log-modal-header h2{font-size:18px;color:#FFB11A;}
+  .log-modal-close{background:transparent;border:1px solid #FFB11A;color:#FFB11A;font-size:16px;font-weight:bold;width:32px;height:32px;border-radius:8px;cursor:pointer;}
+  .log-modal-close:hover{background:#FFB11A;color:#020E4C;}
+  .log-modal-body{padding:20px 22px;overflow-y:auto;display:flex;flex-direction:column;gap:16px;}
+  .log-entry{background:#F4F6FB;border-left:4px solid #FFB11A;border-radius:8px;padding:14px 16px;}
+  .log-entry-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;}
+  .log-version{background:#020E4C;color:#FFB11A;font-size:12px;font-weight:bold;padding:3px 10px;border-radius:99px;}
+  .log-date{font-size:12px;color:#444466;font-weight:bold;}
+  .log-entry h3{font-size:15px;color:#020E4C;margin-bottom:6px;}
+  .log-entry ul{padding-left:18px;font-size:13px;color:#333355;line-height:1.55;}
+
   @media(max-width:600px){
     main{padding-top:105px;}
     .qr-card{flex-direction:column;text-align:center;}
@@ -323,6 +306,10 @@
       <a href="#" class="deactivated-location">Sign Up</a>
     </div>
     <a href="Home.html" class="categ">HOME</a>
+    <a href="Career_Profiles.html" class="categ">CAREER PROFILES</a>
+    <a href="Online_Test.html" class="categ">TRACK TEST</a>
+    <a href="Core_Values.html" class="categ">CORE VALUES</a>
+    <button type="button" class="categ" onclick="openUpdateLog()">UPDATE LOG (2026)</button>
     <a href="#" class="categ">CONTACTS</a>
     <a href="#" class="categ">ABOUT US</a>
   </nav>
@@ -330,16 +317,16 @@
 
 <main>
   <div class="hero animate-fade">
-    <span class="hero-badge">📋 TRACK IDENTIFICATION TEST</span>
-    <h1>Find Your <span>Career Track</span></h1>
-    <p>Answer 20 questions honestly to discover which Senior High School track and career path best matches your interests, strengths, and personality.</p>
+    <span class="hero-badge">📋 2026 SSHS TRACK &amp; ELECTIVE CLUSTER TEST</span>
+    <h1>Find Your <span>2026 SHS Track</span></h1>
+    <p>Answer 20 questions to discover which DepEd Strengthened Senior High School (SY 2026–2027) track — <strong>Academic</strong> or <strong>Technical-Professional (TechPro)</strong> — and elective cluster best matches your strengths.</p>
   </div>
 
   <div class="qr-card">
     <div class="qr-box" id="qr-box"></div>
     <div class="qr-info">
       <h3>📱 Scan to open on your phone</h3>
-      <p>Share this QR code with students so they can take the test on any device. No app or login needed.</p>
+      <p>Share this QR code with students so they can take the 2026 SSHS Track Test on any device. No app or login needed.</p>
       <span class="qr-url" id="qr-url-label">Generating QR code...</span>
     </div>
   </div>
@@ -369,18 +356,68 @@
       <span class="res-track-label" id="res-track-label"></span>
       <h2 class="res-title" id="res-title"></h2>
       <p class="res-desc" id="res-desc"></p>
+      <div class="sshs-note" id="res-sshs-note"></div>
       <div class="strands-list" id="res-strands"></div>
-      <div class="score-section-title">Your Score Breakdown</div>
+      <div class="score-section-title">Your Elective Cluster Score Breakdown</div>
       <div class="score-grid" id="score-grid"></div>
       <div class="res-actions">
         <button class="btn-retake" onclick="retake()">↺ Retake Test</button>
-        <a class="btn-appt" href="JCA_Appointment.html">📅 Book a Counseling Session</a>
+        <a class="btn-appt" href="Career_Profiles.html">🔎 View 2026 Career Profiles</a>
       </div>
     </div>
   </div>
 </main>
 
-<footer>© 2026 JCSGO Christian Academy — JCA Naviport. Track Identification Test is for career guidance purposes only.</footer>
+<footer class="jca-footer">
+    <div class="jca-footer-inner">
+        <div class="jca-footer-left">
+            <div>&copy; 2026 <strong>JCSGO Christian Academy — JCA Naviport</strong>. All rights reserved.</div>
+            <div class="jca-footer-sub">Aligned with DepEd Strengthened SHS Curriculum (DO 017, s. 2026) &amp; 2026 Philippine Salary Schedules (EO 64 / EO 107).</div>
+        </div>
+        <div class="jca-footer-links">
+            <a href="Home.html">Home</a>
+            <a href="Career_Profiles.html">Career Profiles</a>
+            <a href="Online_Test.html">Track Test</a>
+            <a href="Core_Values.html">Core Values</a>
+            <button type="button" class="jca-log-btn" onclick="openUpdateLog()">📋 Update Log (v2.6)</button>
+        </div>
+    </div>
+</footer>
+
+<div class="log-modal-backdrop" id="updateLogModal" onclick="if(event.target===this) closeUpdateLog()">
+    <div class="log-modal" role="dialog" aria-modal="true" aria-labelledby="updateLogTitle">
+        <div class="log-modal-header">
+            <h2 id="updateLogTitle">📋 JCA Naviport — Platform Update Log</h2>
+            <button type="button" class="log-modal-close" onclick="closeUpdateLog()" aria-label="Close Update Log">✕</button>
+        </div>
+        <div class="log-modal-body">
+            <div class="log-entry">
+                <div class="log-entry-top">
+                    <span class="log-version">v2.6.0 — CURRENT</span>
+                    <span class="log-date">December 2026</span>
+                </div>
+                <h3>2026 DepEd Strengthened SHS Curriculum &amp; 3rd Tranche Salary Sync</h3>
+                <ul>
+                    <li><strong>Curriculum Alignment (DepEd DO 017, s. 2026):</strong> Updated Track Identification Test &amp; Career Profiles to reflect the 2-track framework (<em>Academic Track</em> &amp; <em>Technical-Professional Track</em>), 5 streamlined core subjects, Cross-Track / Doorway options, and extended 320–640 hour Work Immersion.</li>
+                    <li><strong>SSL VI Third Tranche (EO 64 / DBM NBC 601):</strong> Updated government pay benchmarks effective Jan 1, 2026 (Teacher I SG 11: ₱31,705/mo + ₱10,000 chalk allowance; Engineer I / Accountant I SG 12: ₱33,947/mo; Nurse I SG 15: ₱42,178/mo; Medical Officer III SG 21: ₱73,303/mo).</li>
+                    <li><strong>Uniformed Personnel (EO 107 / DBM NBC 600):</strong> Updated PNP Patrolman/Patrolwoman base pay to ₱31,151/mo plus ₱350/day subsistence allowance (~₱10,500/mo).</li>
+                    <li><strong>UI &amp; Navigation Unification:</strong> Standardized fixed header, slide-out navigation drawer, and unified footer with live Update Log across all JCA Naviport pages.</li>
+                </ul>
+            </div>
+            <div class="log-entry">
+                <div class="log-entry-top">
+                    <span class="log-version">v2.1.0</span>
+                    <span class="log-date">August 2026</span>
+                </div>
+                <h3>Track Identification Test &amp; Mobile QR Access</h3>
+                <ul>
+                    <li>Added 20-question interactive Track Identification Test with instant score breakdown and mobile QR code generator.</li>
+                    <li>Expanded Career Profiles with direct PRC, TESDA, CSC, and JobStreet PH salary verification links.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
@@ -398,6 +435,14 @@ document.querySelectorAll('.categ').forEach(link => {
         burger.classList.remove('toggle');
     });
 });
+
+function openUpdateLog() {
+    document.getElementById('updateLogModal').classList.add('active');
+}
+
+function closeUpdateLog() {
+    document.getElementById('updateLogModal').classList.remove('active');
+}
 
 window.addEventListener('load',function(){
   var url=window.location.href;
@@ -424,19 +469,19 @@ var Qs=[
     {t:"The coordinator — I make sure everyone works together well",k:"g"},
     {t:"The tech person — I design the slides and set up the tools",k:"i"}
   ]},
-  {q:"Which subject do you enjoy most in school?",c:[
-    {t:"Mathematics, Physics, Biology, or Chemistry",k:"s"},
-    {t:"Economics, Business Math, or Accounting",k:"a"},
-    {t:"Filipino, English, Social Studies, or Philosophy",k:"h"},
-    {t:"MAPEH, Values Education, or Community Service",k:"g"},
-    {t:"Computer/ICT, Programming, or Technology and Livelihood",k:"i"}
+  {q:"Which subject area do you enjoy most in school?",c:[
+    {t:"General Science, Pre-Calculus, Physics, Biology, or Chemistry",k:"s"},
+    {t:"Basic Economics & Finance, Basic Accounting, or Business Math",k:"a"},
+    {t:"Effective Communication, Social Sciences, or Philippine Governance",k:"h"},
+    {t:"Life and Career Skills, Field Experience, or Community Service",k:"g"},
+    {t:"Computer Programming (Java/Web), ICT, or Data Analytics",k:"i"}
   ]},
   {q:"Imagine your ideal job in 10 years. What does it look like?",c:[
     {t:"Working in a laboratory, hospital, or engineering firm",k:"s"},
     {t:"Running my own business or managing a company's finances",k:"a"},
     {t:"Working in a courtroom, school, newsroom, or government office",k:"h"},
     {t:"Helping communities, serving in LGU, or working in uniform",k:"g"},
-    {t:"Coding apps, building websites, or working in a tech company",k:"i"}
+    {t:"Coding apps, securing networks, or working in a tech company",k:"i"}
   ]},
   {q:"Which hobby do you do most in your free time?",c:[
     {t:"Watching science or nature documentaries, solving math puzzles",k:"s"},
@@ -450,7 +495,7 @@ var Qs=[
     {t:"I calculate costs and benefits before deciding anything",k:"a"},
     {t:"I research different perspectives and use careful reasoning",k:"h"},
     {t:"I ask for help, build consensus, and involve others in solving it",k:"g"},
-    {t:"I Google it, watch tutorials, and build a fix using tools",k:"i"}
+    {t:"I troubleshoot systematically and build a fix using digital tools",k:"i"}
   ]},
   {q:"Which type of content do you enjoy watching online most?",c:[
     {t:"Science experiments, space exploration, or medical shows",k:"s"},
@@ -459,12 +504,12 @@ var Qs=[
     {t:"Community programs, government affairs, or public service stories",k:"g"},
     {t:"Tech unboxings, coding tutorials, cybersecurity content, or gaming",k:"i"}
   ]},
-  {q:"Which college program appeals to you most?",c:[
+  {q:"Which post-SHS pathway appeals to you most?",c:[
     {t:"BS Engineering, BS Nursing, BS Medicine, or BS Biology",k:"s"},
     {t:"BS Accountancy, BS Business Administration, or BS Marketing",k:"a"},
-    {t:"AB Political Science, AB Communication, or AB Psychology",k:"h"},
+    {t:"AB Political Science, AB Communication, or BS Psychology",k:"h"},
     {t:"BS Public Administration, BS Criminology, or BS Tourism",k:"g"},
-    {t:"BS Computer Science, BS IT, or TVL-ICT with TESDA certifications",k:"i"}
+    {t:"BS Computer Science, BS IT, or TechPro TESDA NC II/III credentials",k:"i"}
   ]},
   {q:"What would you most like to be remembered for in your career?",c:[
     {t:"Discovering something new or building life-saving innovations",k:"s"},
@@ -487,12 +532,12 @@ var Qs=[
     {t:"Crime prevention, poverty alleviation, and local governance",k:"g"},
     {t:"Cybercrime, digital inclusion, and the future of AI in the Philippines",k:"i"}
   ]},
-  {q:"A company is hiring. Which job posting would you click first?",c:[
-    {t:"Laboratory Chemist — Laguna Industrial Park (₱28k–₱45k/mo)",k:"s"},
-    {t:"Junior Accountant — Makati CBD (₱25k–₱40k/mo)",k:"a"},
-    {t:"News Writer — Philippine newspaper (₱22k–₱35k/mo)",k:"h"},
-    {t:"Community Development Officer — DSWD (₱22k–₱32k/mo)",k:"g"},
-    {t:"Junior Web Developer — BGC Tech Startup (₱30k–₱50k/mo)",k:"i"}
+  {q:"A company is hiring. Which 2026 job posting would you click first?",c:[
+    {t:"Engineer I / Chemist — Gov't SG 12 (₱33,947/mo) or Private Firm",k:"s"},
+    {t:"Accountant I / Junior Auditor — Makati / BGC (₱30k–₱45k/mo)",k:"a"},
+    {t:"Public School Teacher I — DepEd SG 11 (₱31,705/mo + allowances)",k:"h"},
+    {t:"PNP Patrolman / LGU Officer — Base Pay ₱31,151/mo + ₱350/day subsistence",k:"g"},
+    {t:"Junior Web / Cyber Analyst — BGC Tech Startup (₱35k–₱60k/mo)",k:"i"}
   ]},
   {q:"Which best describes how you communicate with others?",c:[
     {t:"Precise and logical — I explain things with facts and evidence",k:"s"},
@@ -501,19 +546,19 @@ var Qs=[
     {t:"Collaborative and inclusive — I listen first and build consensus",k:"g"},
     {t:"Direct and technical — I explain how things work step by step",k:"i"}
   ]},
-  {q:"How do you feel about doing physical fieldwork or on-site visits?",c:[
-    {t:"I love lab work, field sampling, and engineering site inspections",k:"s"},
-    {t:"I prefer office-based work but I'm fine with client meetings",k:"a"},
-    {t:"I enjoy interviews, community visits, and school field trips",k:"h"},
-    {t:"I love being out in the community — fieldwork energizes me",k:"g"},
-    {t:"I prefer working at a computer, but I can do tech setups on-site",k:"i"}
+  {q:"How do you feel about extended Work Immersion (320–640 hours)?",c:[
+    {t:"Excited for lab work, hospital rotations, or engineering site visits",k:"s"},
+    {t:"Excited for corporate finance, accounting, or retail management",k:"a"},
+    {t:"Excited for newsrooms, law offices, schools, or guidance centers",k:"h"},
+    {t:"Excited for LGU offices, community fieldwork, or tourism operations",k:"g"},
+    {t:"Excited for hands-on IT, software dev, or tech support immersion",k:"i"}
   ]},
   {q:"Your classmate is struggling academically. What do you do?",c:[
     {t:"Walk them through the problem step by step with logic and data",k:"s"},
     {t:"Help them make a practical plan and set achievable goals",k:"a"},
     {t:"Listen carefully and offer emotional support and encouragement",k:"h"},
     {t:"Coordinate with the teacher, guidance counselor, and their family",k:"g"},
-    {t:"Find a YouTube tutorial or app that can help them learn faster",k:"i"}
+    {t:"Find an interactive tool, tutorial, or app to help them learn faster",k:"i"}
   ]},
   {q:"Which school club would you most likely join?",c:[
     {t:"Science club, robotics team, or math olympiad group",k:"s"},
@@ -522,30 +567,30 @@ var Qs=[
     {t:"Red Cross Youth, ROTC, Sangguniang Kabataan, or Peer Facilitators",k:"g"},
     {t:"ICT club, coding bootcamp, or digital arts team",k:"i"}
   ]},
-  {q:"How do you feel about professional board or licensure examinations?",c:[
-    {t:"I'm ready — PRC licensure proves I'm a qualified professional",k:"s"},
+  {q:"How do you feel about professional board or industry certifications?",c:[
+    {t:"I'm ready — PRC licensure proves I'm a qualified STEM professional",k:"s"},
     {t:"I'll take the CPA board — the gold standard for business careers",k:"a"},
     {t:"I'll take the Bar, LET, or Psychometrician exam — totally worth it",k:"h"},
-    {t:"I'll take civil service exams — they open great government career paths",k:"g"},
-    {t:"I prefer industry certifications: CompTIA, Cisco, AWS, or Google certs",k:"i"}
+    {t:"I'll take Civil Service or NAPOLCOM exams for public service",k:"g"},
+    {t:"I prefer TESDA NC II/III plus CompTIA, Cisco, AWS, or Google certs",k:"i"}
   ]},
   {q:"Which Filipino role model inspires you most?",c:[
     {t:"A Filipino scientist, engineer, or doctor making global impact",k:"s"},
-    {t:"A successful Filipino entrepreneur like Henry Sy or Manny Villar",k:"a"},
-    {t:"A journalist, activist lawyer, or educator like Jose Rizal",k:"h"},
-    {t:"A public servant, LGU official, or police/military hero",k:"g"},
-    {t:"A Filipino tech founder, programmer, or popular digital creator",k:"i"}
+    {t:"A successful Filipino entrepreneur or ethical business leader",k:"a"},
+    {t:"A journalist, public interest lawyer, or dedicated educator",k:"h"},
+    {t:"A public servant, LGU leader, or uniformed service hero",k:"g"},
+    {t:"A Filipino tech founder, software engineer, or digital innovator",k:"i"}
   ]},
   {q:"Where do you see yourself working in the future?",c:[
     {t:"A research lab, hospital, construction site, or engineering office",k:"s"},
     {t:"A corporate office, trading floor, bank, or my own business",k:"a"},
-    {t:"A courtroom, newsroom, school, or government office",k:"h"},
+    {t:"A courtroom, newsroom, school, or government agency",k:"h"},
     {t:"A barangay hall, DSWD office, police station, or LGU building",k:"g"},
-    {t:"A tech startup, BPO company, or anywhere with a fast internet connection",k:"i"}
+    {t:"A tech company, IT-BPM hub, or hybrid remote setup",k:"i"}
   ]},
   {q:"Finally — what does success look like to you?",c:[
     {t:"Advancing science and saving lives through research and medicine",k:"s"},
-    {t:"Financial independence and building a thriving business empire",k:"a"},
+    {t:"Financial independence and building a thriving enterprise",k:"a"},
     {t:"Creating meaningful change through education, law, or media",k:"h"},
     {t:"Serving the public faithfully and improving Filipino communities",k:"g"},
     {t:"Building innovative tech solutions that solve real problems in PH",k:"i"}
@@ -553,24 +598,29 @@ var Qs=[
 ];
 
 var trackInfo={
-  s:{label:"ACADEMIC TRACK — STEM",title:"Science, Technology, Engineering & Mathematics",emoji:"🔬",
-    desc:"You have a strong inclination toward analytical thinking, scientific inquiry, and problem-solving. The STEM strand is your best fit — you thrive on data, experiments, and complex challenges. Careers in medicine, engineering, data science, architecture, and research await you.",
-    strands:["STEM Strand","BS Engineering","BS Nursing","BS Medicine","BS Biology","Data Science","BS Architecture"]},
-  a:{label:"ACADEMIC TRACK — ABM",title:"Accountancy, Business & Management",emoji:"📊",
-    desc:"You're business-minded, financially savvy, and a natural strategist. ABM aligns with your entrepreneurial spirit and love for management. You thrive in environments involving money, marketing, and organizational leadership. CPA, business manager, financial analyst, or entrepreneur are excellent career fits.",
-    strands:["ABM Strand","BS Accountancy","BS Business Admin","BS Marketing","BS Finance","Real Estate Management"]},
-  h:{label:"ACADEMIC TRACK — HUMSS",title:"Humanities & Social Sciences",emoji:"🗣️",
-    desc:"You are empathetic, expressive, and deeply curious about human society. HUMSS is your calling — you excel in communication, critical thinking, and understanding people and ideas. Lawyer, journalist, teacher, psychologist, and diplomat are career paths made for you.",
-    strands:["HUMSS Strand","AB Communication","AB Political Science","BS Psychology","AB Education","Juris Doctor"]},
-  g:{label:"ACADEMIC TRACK — GAS",title:"General Academic Strand",emoji:"🏛️",
-    desc:"You're a people-person with a genuine desire to serve your community. GAS reflects your broad interests and strong civic orientation. You work well with diverse groups in public-service environments. Public administration, law enforcement, social work, tourism, and community development suit you well.",
-    strands:["GAS Strand","BS Public Admin","BS Criminology","BS Tourism","BS Social Work","Civil Service"]},
-  i:{label:"TVL-ICT TRACK",title:"Technical-Vocational-Livelihood (ICT)",emoji:"💻",
-    desc:"You are tech-savvy, hands-on, and a true digital native. TVL-ICT is your perfect path — you love building things, solving technical problems, and working with cutting-edge tools. The Philippines' booming IT-BPM industry offers outstanding career opportunities as a software developer, cybersecurity analyst, or web developer.",
-    strands:["TVL-ICT Strand","BS Computer Science","BS Information Technology","TESDA NC II/III","CompTIA A+ / CCNA","Google / AWS Certs"]}
+  s:{label:"2026 ACADEMIC TRACK — STEM ELECTIVE CLUSTER",title:"Science, Technology, Engineering & Mathematics Cluster",emoji:"🔬",
+    desc:"You have a strong inclination toward analytical thinking, scientific inquiry, and quantitative problem-solving. Under the 2026 DepEd Strengthened SHS Curriculum, you belong in the Academic Track focusing on Advanced Science, Mathematics, and Engineering electives.",
+    sshsNote:"2026 SSHS Guidance: Fixed strands are replaced by flexible Elective Clusters. You can pair STEM electives with Cross-Track TechPro electives like Data Analytics or Programming.",
+    strands:["Academic Track (2026)","STEM Elective Cluster","BS Engineering","BS Nursing","BS Medicine","Data Science","BS Architecture"]},
+  a:{label:"2026 ACADEMIC TRACK — BUSINESS & ENTREPRENEURSHIP CLUSTER",title:"Accountancy, Business & Management Cluster",emoji:"📊",
+    desc:"You're business-minded, financially savvy, and a natural strategist. Under the 2026 DepEd Strengthened SHS Curriculum, you belong in the Academic Track selecting Basic Accounting, Economics & Finance, and Management electives.",
+    sshsNote:"2026 SSHS Guidance: Use the Cross-Track / Doorway Option to combine Business electives with Fundamentals of Data Analytics or E-Commerce.",
+    strands:["Academic Track (2026)","ABM Elective Cluster","BS Accountancy (CPA)","BS Business Admin","BS Marketing","BS Finance","Entrepreneurship"]},
+  h:{label:"2026 ACADEMIC TRACK — HUMANITIES & SOCIAL SCIENCES CLUSTER",title:"Humanities, Education & Governance Cluster",emoji:"🗣️",
+    desc:"You are empathetic, expressive, and deeply curious about human society. Under the 2026 DepEd Strengthened SHS Curriculum, you belong in the Academic Track choosing Social Sciences, Philippine Governance, Philosophy, and Communication Arts electives.",
+    sshsNote:"2026 SSHS Guidance: Your cluster prepares you directly for Law, Education (LET), Psychology, Journalism, and Foreign Service.",
+    strands:["Academic Track (2026)","HUMSS Elective Cluster","AB Communication","AB Political Science","BS Psychology","BSEd / BEEd (LET)","Juris Doctor"]},
+  g:{label:"2026 ACADEMIC TRACK — INTERDISCIPLINARY & PUBLIC SERVICE CLUSTER",title:"General Academic & Civic Leadership Cluster",emoji:"🏛️",
+    desc:"You're a people-person with a genuine desire to serve your community. Under the 2026 DepEd Strengthened SHS Curriculum, the Academic Track's Cross-Track flexibility lets you combine Governance, Management, and Field Experience electives.",
+    sshsNote:"2026 SSHS Guidance: Ideal if you want a balanced mix of social sciences, business, and public service before choosing a college degree.",
+    strands:["Academic Track (2026)","Interdisciplinary Cluster","BS Public Admin","BS Criminology (PNP)","BS Tourism","BS Social Work","Civil Service"]},
+  i:{label:"2026 TECHNICAL-PROFESSIONAL (TECHPRO) TRACK — ICT CLUSTER",title:"Technical-Professional Track (Information & Communications Technology)",emoji:"💻",
+    desc:"You are tech-savvy, hands-on, and a true digital native. Under the 2026 DepEd Strengthened SHS Curriculum, the Technical-Professional (TechPro) Track gives you 320-hour specialized ICT electives and extended Work Immersion.",
+    sshsNote:"2026 SSHS Guidance: TechPro includes the Doorway Option—graduate job-ready with TESDA NC II/III credentials or proceed directly to BS CS / BS IT.",
+    strands:["TechPro Track (2026)","ICT Elective Cluster","Computer Programming (Java)","BS Computer Science","BS Information Technology","TESDA NC II/III","CompTIA / AWS Certs"]}
 };
 
-var trackLabels={s:'STEM',a:'ABM',h:'HUMSS',g:'GAS',i:'TVL-ICT'};
+var trackLabels={s:'STEM Cluster',a:'ABM Cluster',h:'HUMSS Cluster',g:'GAS / Civic',i:'TechPro ICT'};
 var answers=new Array(Qs.length).fill(null);
 var cur=0;
 
@@ -591,7 +641,7 @@ function render(){
   });
   document.getElementById('btn-prev').style.visibility=cur===0?'hidden':'visible';
   document.getElementById('btn-next').disabled=answers[cur]===null;
-  document.getElementById('btn-next').textContent=cur===Qs.length-1?'See My Results ✓':'Next →';
+  document.getElementById('btn-next').textContent=cur===Qs.length-1?'See My 2026 Results ✓':'Next →';
   var card=document.getElementById('q-card');
   card.style.animation='none';card.offsetHeight;card.style.animation='fadeInUp .35s ease both';
 }
@@ -619,6 +669,7 @@ function showResult(){
   document.getElementById('res-track-label').textContent=info.label;
   document.getElementById('res-title').textContent=info.title;
   document.getElementById('res-desc').textContent=info.desc;
+  document.getElementById('res-sshs-note').textContent=info.sshsNote;
   var sl=document.getElementById('res-strands');sl.innerHTML='';
   info.strands.forEach(function(s){var p=document.createElement('span');p.className='strand-pill';p.textContent=s;sl.appendChild(p);});
   var sg=document.getElementById('score-grid');sg.innerHTML='';
