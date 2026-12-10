@@ -8,29 +8,235 @@
   @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Open+Sans:wght@400;500;600&display=swap');
   :root{--navy:#020E4C;--gold:#FFB11A;--gold-light:#FFD06A;--white:#ffffff;--light-bg:#F4F6FB;--card-bg:#ffffff;--text-dark:#1a1a2e;--text-mid:#444466;--border:#e0e4f0;--shadow:0 4px 24px rgba(2,14,76,0.10);--shadow-hover:0 8px 36px rgba(2,14,76,0.18);}
   *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
-  body{font-family:'Open Sans',sans-serif;background:var(--light-bg);color:var(--text-dark);min-height:100vh;}
-  header{background:var(--navy);position:fixed;top:0;left:0;right:0;z-index:1000;box-shadow:0 2px 16px rgba(0,0,0,0.25);}
-  .header-inner{max-width:1200px;margin:0 auto;padding:0 1.5rem;height:64px;display:flex;align-items:center;justify-content:space-between;}
-  .logo-area{display:flex;align-items:center;gap:12px;text-decoration:none;}
-  .logo-area img{height:42px;width:42px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);background:var(--gold);}
-  .logo-text{display:flex;flex-direction:column;}
-  .logo-school{font-family:'Poppins',sans-serif;font-weight:700;font-size:0.85rem;color:var(--white);line-height:1.2;}
-  .logo-nav{font-family:'Poppins',sans-serif;font-weight:600;font-size:0.75rem;color:var(--gold);letter-spacing:0.05em;}
-  nav.desktop-nav{display:flex;}
-  nav.desktop-nav a{color:rgba(255,255,255,0.82);text-decoration:none;font-family:'Poppins',sans-serif;font-size:0.82rem;font-weight:500;padding:0 1rem;height:64px;display:flex;align-items:center;letter-spacing:0.04em;transition:color .2s,background .2s;border-bottom:3px solid transparent;}
-  nav.desktop-nav a:hover{color:var(--gold);border-bottom-color:var(--gold);background:rgba(255,255,255,0.05);}
-  .hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:8px;}
-  .hamburger span{display:block;width:24px;height:2px;background:var(--white);border-radius:2px;transition:all .3s;}
-  .hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
-  .hamburger.open span:nth-child(2){opacity:0;}
-  .hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
-  .mobile-nav{display:none;background:var(--navy);border-top:1px solid rgba(255,255,255,0.1);}
-  .mobile-nav.open{display:block;}
-  .mobile-nav a{display:block;color:rgba(255,255,255,0.85);text-decoration:none;font-family:'Poppins',sans-serif;font-size:0.9rem;font-weight:500;padding:.9rem 1.5rem;border-bottom:1px solid rgba(255,255,255,0.07);transition:color .2s,padding .2s;}
-  .mobile-nav a:hover{color:var(--gold);padding-left:2rem;}
-  main{max-width:800px;margin:0 auto;padding:96px 1.5rem 3rem;}
+  body{font-family:'Open Sans',sans-serif;background:var(--light-bg);color:var(--text-dark);min-height:100vh;overflow-x:hidden;}
+
+  @keyframes reveal {
+      from {
+          opacity: 0;
+          transform: translateY(10px);
+      }
+      to {
+          opacity: 1;
+          transform: translateY(0);
+      }
+  }
+
+  .animate-fade {
+      opacity: 0;
+      animation: reveal 0.8s ease-out forwards;
+      will-change: transform, opacity;
+  }
+
+  header {
+      animation-delay: 0.1s;
+      width: 100%;
+      height: 85px;
+      background-color: #020E4C;
+      position: fixed;
+      top: 0;
+      left: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 3%;
+      z-index: 100;
+  }
+
+  .hero.animate-fade {
+      animation-delay: 0.3s;
+  }
+
+  .brand-container {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      cursor: pointer;
+      user-select: none;
+      text-decoration: none;
+      font-family: Arial, sans-serif;
+  }
+
+  .brand-container img {
+      height: 60px;
+      width: 60px;
+      object-fit: contain;
+  }
+
+  .title-group {
+      display: flex;
+      flex-direction: column;
+  }
+
+  .academy-name {
+      color: #ffc004;
+      font-size: 14px;
+      border-bottom: 1px solid #FFB11A;
+      padding-bottom: 2px;
+      white-space: nowrap;
+      font-family: Arial, sans-serif;
+  }
+
+  .naviport-name {
+      color: #FFB11A;
+      font-size: 16px;
+      font-weight: bold;
+      margin-top: 3px;
+      font-family: Arial, sans-serif;
+  }
+
+  .right-nav {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      font-family: Arial, sans-serif;
+  }
+
+  .deactivated-location {
+      color: #FFB11A;
+      border: solid 2px #FFB11A;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 14px;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      background-color: transparent;
+      display: inline-block;
+      font-family: Arial, sans-serif;
+  }
+
+  .deactivated-location:hover {
+      background-color: #FFB11A;
+      border: solid 2px #020E4C;
+      color: white;
+      box-shadow: 4px 4px 0px #FFB11A, -4px 4px 0px #FFB11A, 4px -4px 0px #FFB11A, -4px -4px 0px #FFB11A;
+      transform: translateY(-2px);
+  }
+
+  .mainbuttons {
+      color: #Ffffff;
+      background-color: #FFB11A;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 16px;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      font-family: Arial, sans-serif;
+  }
+
+  .mainbuttons:hover {
+      background-color: #FFB11A;
+      border: solid 2px #ffffff;
+      color: white;
+      box-shadow: 4px 4px 0px #FFB11A, -4px 4px 0px #FFB11A, 4px -4px 0px #FFB11A, -4px -4px 0px #FFB11A;
+      transform: translateY(-2px);
+  }
+
+  .hamburger {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      z-index: 101;
+      padding: 5px;
+  }
+
+  .hamburger div {
+      width: 28px;
+      height: 3px;
+      background-color: #FFB11A;
+      transition: transform 0.4s ease, opacity 0.4s ease;
+  }
+
+  .hamburger.toggle .line1 {
+      transform: rotate(-45deg) translate(-5px, 6px);
+  }
+
+  .hamburger.toggle .line2 {
+      opacity: 0;
+  }
+
+  .hamburger.toggle .line3 {
+      transform: rotate(45deg) translate(-6px, -7px);
+  }
+
+  .nav-links {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 280px;
+      height: 100vh;
+      background-color: #020E4C;
+      display: flex;
+      flex-direction: column;
+      padding-top: 100px;
+      z-index: 99;
+      box-shadow: -10px 0 20px rgba(0,0,0,0.4);
+      transform: translateX(100%);
+      transition: transform 0.4s ease-in-out;
+      font-family: Arial, sans-serif;
+  }
+
+  .nav-links.open {
+      transform: translateX(0);
+  }
+
+  .nav-links .categ {
+      color: #FFB11A;
+      padding: 20px 40px;
+      font-size: 18px;
+      text-decoration: none;
+      font-weight: bold;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      transition: all 0.3s ease;
+      display: block;
+      font-family: Arial, sans-serif;
+  }
+
+  .nav-links .categ:hover {
+      background-color: #FFB11A;
+      color: #020E4C;
+      padding-left: 60px;
+  }
+
+  .mobile-auth {
+      display: none;
+      padding: 0 40px 20px 40px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .mobile-auth .deactivated-location {
+      display: block;
+      text-align: center;
+      margin-bottom: 15px;
+  }
+
+  @media screen and (max-width: 768px) {
+      .right-nav .deactivated-location {
+          display: none;
+      }
+
+      .mobile-auth {
+          display: block;
+      }
+
+      .academy-name {
+          font-size: 12px;
+      }
+
+      .naviport-name {
+          font-size: 14px;
+      }
+
+      .brand-container {
+          gap: 10px;
+      }
+  }
+
+  main{max-width:800px;margin:0 auto;padding:115px 1.5rem 3rem;}
   @keyframes fadeInUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
-  .hero{text-align:center;margin-bottom:2.2rem;animation:fadeInUp .5s ease both;}
+  .hero{text-align:center;margin-bottom:2.2rem;}
   .hero-badge{display:inline-block;background:var(--navy);color:var(--gold);font-family:'Poppins',sans-serif;font-weight:700;font-size:.72rem;letter-spacing:.1em;padding:5px 16px;border-radius:99px;margin-bottom:1rem;}
   .hero h1{font-family:'Poppins',sans-serif;font-weight:800;font-size:clamp(1.5rem,4vw,2.2rem);color:var(--navy);margin-bottom:.5rem;line-height:1.2;}
   .hero h1 span{color:var(--gold);}
@@ -84,43 +290,46 @@
   .btn-appt:hover{background:var(--gold-light);transform:translateY(-1px);}
   footer{text-align:center;padding:1.5rem;font-size:.78rem;color:var(--text-mid);border-top:1px solid var(--border);margin-top:2rem;}
   @media(max-width:600px){
-    nav.desktop-nav{display:none;}
-    .hamburger{display:flex;}
-    .header-inner{height:58px;}
-    main{padding-top:82px;}
+    main{padding-top:105px;}
     .qr-card{flex-direction:column;text-align:center;}
     .score-grid{grid-template-columns:1fr 1fr;}
   }
 </style>
 </head>
 <body>
-<header>
-  <div class="header-inner">
-    <a class="logo-area" href="JCA_Naviport.html">
-      <img src="JCA.png" alt="JCA Logo"/>
-      <div class="logo-text">
-        <span class="logo-school">JCSGO Christian Academy</span>
-        <span class="logo-nav">JCA Naviport</span>
-      </div>
-    </a>
-    <nav class="desktop-nav">
-      <a href="JCA_Naviport.html">HOME</a>
-      <a href="JCA_Appointment.html">APPOINTMENTS</a>
-      <a href="mailto:jcsgo@jca.edu.ph">CONTACTS</a>
-    </nav>
-    <button class="hamburger" id="hamburger" aria-label="Open menu" onclick="toggleMenu()">
-      <span></span><span></span><span></span>
+<header id="main-header" class="animate-fade">
+  <a href="Home.html" class="brand-container">
+    <img src="JCA.png" alt="JCA Logo">
+    <div class="title-group">
+      <span class="academy-name">JCSGO Christian Academy</span>
+      <span class="naviport-name">JCA Naviport</span>
+    </div>
+  </a>
+
+  <div class="right-nav">
+    <a href="#" class="deactivated-location">Log In</a>
+    <a href="#" class="deactivated-location">Sign Up</a>
+
+    <button class="hamburger" id="burger" aria-label="Toggle menu">
+      <div class="line1"></div>
+      <div class="line2"></div>
+      <div class="line3"></div>
     </button>
   </div>
-  <nav class="mobile-nav" id="mobile-nav">
-    <a href="JCA_Naviport.html" onclick="toggleMenu()">HOME</a>
-    <a href="JCA_Appointment.html" onclick="toggleMenu()">APPOINTMENTS</a>
-    <a href="mailto:jcsgo@jca.edu.ph" onclick="toggleMenu()">CONTACTS</a>
+
+  <nav class="nav-links" id="menu">
+    <div class="mobile-auth">
+      <a href="#" class="deactivated-location">Log In</a>
+      <a href="#" class="deactivated-location">Sign Up</a>
+    </div>
+    <a href="Home.html" class="categ">HOME</a>
+    <a href="#" class="categ">CONTACTS</a>
+    <a href="#" class="categ">ABOUT US</a>
   </nav>
 </header>
 
 <main>
-  <div class="hero">
+  <div class="hero animate-fade">
     <span class="hero-badge">📋 TRACK IDENTIFICATION TEST</span>
     <h1>Find Your <span>Career Track</span></h1>
     <p>Answer 20 questions honestly to discover which Senior High School track and career path best matches your interests, strengths, and personality.</p>
@@ -175,6 +384,21 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
+const burger = document.getElementById('burger');
+const menu = document.getElementById('menu');
+
+burger.addEventListener('click', () => {
+    menu.classList.toggle('open');
+    burger.classList.toggle('toggle');
+});
+
+document.querySelectorAll('.categ').forEach(link => {
+    link.addEventListener('click', () => {
+        menu.classList.remove('open');
+        burger.classList.remove('toggle');
+    });
+});
+
 window.addEventListener('load',function(){
   var url=window.location.href;
   document.getElementById('qr-url-label').textContent=url;
@@ -414,11 +638,6 @@ function retake(){
   document.getElementById('result-view').style.display='none';
   document.getElementById('test-view').style.display='block';
   render();window.scrollTo({top:0,behavior:'smooth'});
-}
-
-function toggleMenu(){
-  document.getElementById('hamburger').classList.toggle('open');
-  document.getElementById('mobile-nav').classList.toggle('open');
 }
 
 render();
