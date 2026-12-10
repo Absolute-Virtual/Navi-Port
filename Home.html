@@ -1,19 +1,16 @@
 <!DOCTYPE html>
-//HOME
 <html lang="en">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Home | Naviport</title>
+    <title>Home | JCA Naviport</title>
     <link rel="icon" href="JCA.png">
     <style>
-
         @keyframes reveal {
             from { 
                 opacity: 0; 
-                transform: translateY(10px);; 
+                transform: translateY(10px); 
             }
-
             to { 
                 opacity: 1; 
                 transform: translateY(0); 
@@ -25,7 +22,6 @@
             animation: reveal 0.8s ease-out forwards;
             will-change: transform, opacity;
         }
-
 
         header { 
             animation-delay: 0.1s; 
@@ -57,6 +53,9 @@
         body {
             background-color: #020E4C; 
             overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
         }
 
         header {
@@ -142,6 +141,7 @@
             font-size: 16px;
             text-decoration: none;
             transition: all 0.2s ease;
+            display: inline-block;
         }
 
         .mainbuttons:hover {
@@ -211,6 +211,13 @@
             border-bottom: 1px solid rgba(255, 255, 255, 0.05);
             transition: all 0.3s ease;
             display: block;
+            cursor: pointer;
+            background: none;
+            border-left: none;
+            border-right: none;
+            border-top: none;
+            text-align: left;
+            width: 100%;
         }
 
         .nav-links .categ:hover {
@@ -231,52 +238,36 @@
             margin-bottom: 15px;
         }
 
-        @media screen and (max-width: 768px) {
-
-            .right-nav .deactivated-location { 
-                display: none; 
-            }
-
-            .mobile-auth { 
-                display: block; 
-            }
-
-            .academy-name { 
-                font-size: 12px; 
-            }
-
-            .naviport-name { 
-                font-size: 14px; 
-            }
-
-            .brand-container { 
-                gap: 10px; 
-            }
-
-            .services-bar { 
-                grid-template-columns: 1fr !important; 
-            }
-
-            .hero-section h1 { 
-                font-size: 2.5rem !important;
-            }
-        }
-
         main { 
             margin-top: 0;
             background-color: #020E4C; 
+            flex: 1;
         }
 
         .hero-section {
             position: relative;
             width: 100%;
             min-height: 80vh;
-            background: linear-gradient(rgba(2, 14, 76, 0.3), rgba(2, 14, 76, 0.5)), url('BACKGROUND.png') no-repeat center center/cover;
+            background: linear-gradient(rgba(2, 14, 76, 0.35), rgba(2, 14, 76, 0.65)), url('BACKGROUND.png') no-repeat center center/cover;
             display: flex;
             flex-direction: column;
             justify-content: center;
-            padding: 85px 8% 50px 8%; 
+            padding: 105px 8% 50px 8%; 
             color: white;
+        }
+
+        .hero-badge-2026 {
+            display: inline-block;
+            width: fit-content;
+            background: rgba(255, 177, 26, 0.16);
+            border: 1px solid #FFB11A;
+            color: #FFB11A;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 0.08em;
+            padding: 5px 14px;
+            border-radius: 99px;
+            margin-bottom: 14px;
         }
 
         .hero-section h1 {
@@ -286,8 +277,9 @@
 
         .hero-section p {
             font-size: 1.1rem;
-            max-width: 500px;
+            max-width: 560px;
             margin-bottom: 30px;
+            line-height: 1.5;
         }
 
         .services-bar {
@@ -323,13 +315,208 @@
             letter-spacing: 1px;
             font-weight: bold;
         }
-        
-        footer {
-            text-align: center;
-            padding: 20px;
+
+        /* Unified JCA Naviport Footer */
+        .jca-footer {
             background: #01082d;
-            color: #666;
+            color: rgba(255, 255, 255, 0.72);
+            border-top: 2px solid rgba(255, 177, 26, 0.25);
+            padding: 24px 5%;
+            font-family: Arial, sans-serif;
+            font-size: 13px;
+            margin-top: auto;
+        }
+
+        .jca-footer-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+        }
+
+        .jca-footer-left strong {
+            color: #FFB11A;
+        }
+
+        .jca-footer-sub {
+            font-size: 11.5px;
+            color: rgba(255, 255, 255, 0.5);
+            margin-top: 4px;
+        }
+
+        .jca-footer-links {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .jca-footer-links a,
+        .jca-log-btn {
+            color: #FFB11A;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 12.5px;
+            background: transparent;
+            border: 1px solid rgba(255, 177, 26, 0.45);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .jca-footer-links a:hover,
+        .jca-log-btn:hover {
+            background: #FFB11A;
+            color: #020E4C;
+        }
+
+        /* Update Log Modal */
+        .log-modal-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(1, 8, 45, 0.82);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .log-modal-backdrop.active {
+            display: flex;
+        }
+
+        .log-modal {
+            background: #ffffff;
+            color: #1a1a2e;
+            width: 100%;
+            max-width: 680px;
+            max-height: 84vh;
+            border-radius: 16px;
+            border: 2px solid #FFB11A;
+            box-shadow: 0 18px 48px rgba(0, 0, 0, 0.45);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            font-family: Arial, sans-serif;
+        }
+
+        .log-modal-header {
+            background: #020E4C;
+            color: #ffffff;
+            padding: 18px 22px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 2px solid #FFB11A;
+        }
+
+        .log-modal-header h2 {
+            font-size: 18px;
+            color: #FFB11A;
+        }
+
+        .log-modal-close {
+            background: transparent;
+            border: 1px solid #FFB11A;
+            color: #FFB11A;
+            font-size: 16px;
+            font-weight: bold;
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .log-modal-close:hover {
+            background: #FFB11A;
+            color: #020E4C;
+        }
+
+        .log-modal-body {
+            padding: 20px 22px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .log-entry {
+            background: #F4F6FB;
+            border-left: 4px solid #FFB11A;
+            border-radius: 8px;
+            padding: 14px 16px;
+        }
+
+        .log-entry-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .log-version {
+            background: #020E4C;
+            color: #FFB11A;
             font-size: 12px;
+            font-weight: bold;
+            padding: 3px 10px;
+            border-radius: 99px;
+        }
+
+        .log-date {
+            font-size: 12px;
+            color: #444466;
+            font-weight: bold;
+        }
+
+        .log-entry h3 {
+            font-size: 15px;
+            color: #020E4C;
+            margin-bottom: 6px;
+        }
+
+        .log-entry ul {
+            padding-left: 18px;
+            font-size: 13px;
+            color: #333355;
+            line-height: 1.55;
+        }
+
+        @media screen and (max-width: 768px) {
+            .right-nav .deactivated-location { 
+                display: none; 
+            }
+
+            .mobile-auth { 
+                display: block; 
+            }
+
+            .academy-name { 
+                font-size: 12px; 
+            }
+
+            .naviport-name { 
+                font-size: 14px; 
+            }
+
+            .brand-container { 
+                gap: 10px; 
+            }
+
+            .services-bar { 
+                grid-template-columns: 1fr !important; 
+            }
+
+            .hero-section h1 { 
+                font-size: 2.5rem !important;
+            }
         }
     </style>
 </head>
@@ -361,6 +548,10 @@
                 <a href="#" class="deactivated-location">Sign Up</a>
             </div>
             <a href="Home.html" class="categ">HOME</a>
+            <a href="Career_Profiles.html" class="categ">CAREER PROFILES</a>
+            <a href="Online_Test.html" class="categ">TRACK TEST</a>
+            <a href="Core_Values.html" class="categ">CORE VALUES</a>
+            <button type="button" class="categ" onclick="openUpdateLog()">UPDATE LOG (2026)</button>
             <a href="#" class="categ">CONTACTS</a>
             <a href="#" class="categ">ABOUT US</a>
         </nav>
@@ -368,26 +559,84 @@
 
     <main>
         <section class="hero-section">
+            <span class="hero-badge-2026 animate-fade">UPDATED FOR SY 2026–2027 • DEPED SSHS &amp; 2026 SALARY DATA</span>
             <h1 class="animate-fade">Welcome to Naviport</h1>
-            <p class="animate-fade">Career Exploration and Discovery Resources</p>
+            <p class="animate-fade">Career Exploration and Discovery Resources aligned with the DepEd Strengthened Senior High School (SSHS) Curriculum and 2026 Philippine labor data.</p>
             <div class="hero-btns animate-fade">
-                <a href="#" class="mainbuttons">Our Team</a>
-                <a href="#" class="mainbuttons" style="margin-left:10px;">Take Test</a>
+                <a href="Career_Profiles.html" class="mainbuttons">Explore Careers</a>
+                <a href="Online_Test.html" class="mainbuttons" style="margin-left:10px;">Take Track Test</a>
             </div>
         </section>
 
         <section class="services-bar animate-fade">
             <a href="Career_Profiles.html" class="service-item"><h3>In Depth Career Profiles</h3></a>
-            <a href="Market_Trends.html" class="service-item"><h3>Market & Industry</h3></a>
-            <a href="Strand_Output.html" class="service-item"><h3>Strand Output</h3></a>
+            <a href="Market_Trends.html" class="service-item"><h3>Market &amp; Industry</h3></a>
+            <a href="Strand_Output.html" class="service-item"><h3>Track &amp; Elective Output</h3></a>
             <a href="Core_Values.html" class="service-item"><h3>Core Values</h3></a>
-            <a href="Online_Test.html" class="service-item"><h3>Online Test</h3></a>
+            <a href="Online_Test.html" class="service-item"><h3>Track Identification Test</h3></a>
         </section>
     </main>
 
-    <footer>
-        &copy; 2026 JCSGO Christian Academy. All rights reserved.
+    <footer class="jca-footer">
+        <div class="jca-footer-inner">
+            <div class="jca-footer-left">
+                <div>&copy; 2026 <strong>JCSGO Christian Academy — JCA Naviport</strong>. All rights reserved.</div>
+                <div class="jca-footer-sub">Aligned with DepEd Strengthened SHS Curriculum (DO 017, s. 2026) &amp; 2026 Philippine Salary Schedules (EO 64 / EO 107).</div>
+            </div>
+            <div class="jca-footer-links">
+                <a href="Home.html">Home</a>
+                <a href="Career_Profiles.html">Career Profiles</a>
+                <a href="Online_Test.html">Track Test</a>
+                <a href="Core_Values.html">Core Values</a>
+                <button type="button" class="jca-log-btn" onclick="openUpdateLog()">📋 Update Log (v2.6)</button>
+            </div>
+        </div>
     </footer>
+
+    <div class="log-modal-backdrop" id="updateLogModal" onclick="if(event.target===this) closeUpdateLog()">
+        <div class="log-modal" role="dialog" aria-modal="true" aria-labelledby="updateLogTitle">
+            <div class="log-modal-header">
+                <h2 id="updateLogTitle">📋 JCA Naviport — Platform Update Log</h2>
+                <button type="button" class="log-modal-close" onclick="closeUpdateLog()" aria-label="Close Update Log">✕</button>
+            </div>
+            <div class="log-modal-body">
+                <div class="log-entry">
+                    <div class="log-entry-top">
+                        <span class="log-version">v2.6.0 — CURRENT</span>
+                        <span class="log-date">December 2026</span>
+                    </div>
+                    <h3>2026 DepEd Strengthened SHS Curriculum &amp; 3rd Tranche Salary Sync</h3>
+                    <ul>
+                        <li><strong>Curriculum Alignment (DepEd DO 017, s. 2026):</strong> Updated Track Identification Test &amp; Career Profiles to reflect the 2-track framework (<em>Academic Track</em> &amp; <em>Technical-Professional Track</em>), 5 streamlined core subjects, Cross-Track / Doorway options, and extended 320–640 hour Work Immersion.</li>
+                        <li><strong>SSL VI Third Tranche (EO 64 / DBM NBC 601):</strong> Updated government pay benchmarks effective Jan 1, 2026 (Teacher I SG 11: ₱31,705/mo + ₱10,000 chalk allowance; Engineer I / Accountant I SG 12: ₱33,947/mo; Nurse I SG 15: ₱42,178/mo; Medical Officer III SG 21: ₱73,303/mo).</li>
+                        <li><strong>Uniformed Personnel (EO 107 / DBM NBC 600):</strong> Updated PNP Patrolman/Patrolwoman base pay to ₱31,151/mo plus ₱350/day subsistence allowance (~₱10,500/mo).</li>
+                        <li><strong>UI &amp; Navigation Unification:</strong> Standardized fixed header, slide-out navigation drawer, and unified footer with live Update Log across all JCA Naviport pages.</li>
+                    </ul>
+                </div>
+                <div class="log-entry">
+                    <div class="log-entry-top">
+                        <span class="log-version">v2.1.0</span>
+                        <span class="log-date">August 2026</span>
+                    </div>
+                    <h3>Track Identification Test &amp; Mobile QR Access</h3>
+                    <ul>
+                        <li>Added 20-question interactive Track Identification Test with instant score breakdown and mobile QR code generator.</li>
+                        <li>Expanded Career Profiles with direct PRC, TESDA, CSC, and JobStreet PH salary verification links.</li>
+                    </ul>
+                </div>
+                <div class="log-entry">
+                    <div class="log-entry-top">
+                        <span class="log-version">v1.0.0</span>
+                        <span class="log-date">Initial Release</span>
+                    </div>
+                    <h3>JCA Naviport Launch</h3>
+                    <ul>
+                        <li>Launched JCSGO Christian Academy career guidance portal featuring Core Values, Career Profiles, and Strand resources.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <script>
         const burger = document.getElementById('burger');
@@ -404,16 +653,14 @@
                 burger.classList.remove('toggle');
             });
         });
+
+        function openUpdateLog() {
+            document.getElementById('updateLogModal').classList.add('active');
+        }
+
+        function closeUpdateLog() {
+            document.getElementById('updateLogModal').classList.remove('active');
+        }
     </script>
 </body>
 </html>
-
-
-
-
-
-
-
-
-
-
